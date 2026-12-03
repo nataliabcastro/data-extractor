@@ -42,3 +42,7 @@ class Extraction(BaseModel):
     people: list[Person] = Field(default_factory=list)
     dates: list[KeyDate] = Field(default_factory=list)
     tasks: list[Task] = Field(default_factory=list)
+    decisions: list[str] = Field(
+        default_factory=list,
+        description="Decisions the group agreed on, one sentence each",
+    )

@@ -33,3 +33,13 @@ def test_short_name_is_rejected():
 def test_lists_default_to_empty():
     result = Extraction.model_validate_json('{"summary": "nothing"}')
     assert result.people == [] and result.dates == [] and result.tasks == []
+
+def test_lists_default_to_empty():
+    result = Extraction.model_validate_json('{"summary": "nothing"}')
+    assert result.people == [] and result.dates == [] and result.tasks == []
+    assert result.decisions == []
+
+
+def test_decisions_are_parsed():
+    result = Extraction.model_validate_json('{"summary": "x", "decisions": ["Launch v2 on Dec 15"]}')
+    assert result.decisions == ["Launch v2 on Dec 15"]

@@ -34,6 +34,7 @@ Rules:
 4. If the owner or the due date is unclear, use null.
 5. Do not list the same person twice.
 6. Keep names, descriptions and the summary in the same language as the original text.
+7. A decision is something the group agreed on or approved. Suggestions or open discussions are NOT decisions.
 
 TEXT:
 \"\"\"
@@ -45,7 +46,7 @@ RETRYABLE_STATUS_CODES = (429, 503)  # rate limited / model overloaded
 
 
 def extract(text: str, today: Optional[date] = None, max_attempts: int = 3) -> Extraction:
-    """Extract people, dates and tasks from a text, retrying on API and validation errors."""
+    """Extract people, dates, tasks and decisions from a text, retrying on API and validation errors."""
     today = today or date.today()
     prompt = BASE_PROMPT.format(today=today.isoformat(), weekday=today.strftime("%A"), text=text)
 
